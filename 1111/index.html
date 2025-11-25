@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUTSAL PRO - ศูนย์รวมรองเท้าฟุตซอล</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div id="notificationArea"></div>
+
+    <nav id="navbar">
+        <div class="logo">FUTSAL<span>PRO</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#products">สินค้า</a></li>
+            <li><a href="#contact">ติดต่อ</a></li>
+            
+            <li id="userSection" style="display: none;">
+                <div class="user-profile">
+                    <span id="userNameDisplay">User</span>
+                    <button onclick="logout()" class="btn-logout">ออก</button>
+                </div>
+            </li>
+            <li id="loginSection">
+                <button class="login-btn" onclick="openModal('loginModal')">เข้าสู่ระบบ</button>
+            </li>
+            
+            <li>
+                <button class="cart-btn" onclick="openModal('cartModal')">
+                    🛒 <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>ปลดปล่อยศักยภาพในสนาม</h1>
+            <p>รวมรองเท้าฟุตซอลแบรนด์ดัง Breaker, Nike, Pan, Joma ของแท้ 100%</p>
+            <a href="#products" class="cta-button">เลือกรองเท้าของคุณ</a>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <h2 class="section-title">สินค้าทั้งหมด</h2>
+        
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProducts('all')">ทั้งหมด</button>
+            <button class="filter-btn" onclick="filterProducts('breaker')">BREAKER</button>
+            <button class="filter-btn" onclick="filterProducts('nike')">NIKE</button>
+            <button class="filter-btn" onclick="filterProducts('pan')">PAN</button>
+            <button class="filter-btn" onclick="filterProducts('joma')">JOMA</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            </div>
+    </section>
+
+    <footer id="contact">
+        <p>&copy; 2025 FUTSAL PRO THAILAND. All rights reserved.</p>
+    </footer>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
+            <h2>เข้าสู่ระบบ</h2>
+            <form onsubmit="handleLogin(event)">
+                <input type="text" id="loginUsername" placeholder="ชื่อผู้ใช้งาน" required>
+                <input type="password" id="loginPassword" placeholder="รหัสผ่าน (อะไรก็ได้)" required>
+                <button type="submit" class="submit-btn">ยืนยัน</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('cartModal')">&times;</span>
+            <h2>ตะกร้าสินค้า</h2>
+            <div id="cartItemsList" class="cart-list">
+                </div>
+            <div class="cart-summary">
+                <h3>รวมทั้งสิ้น: <span id="cartTotalDisplay">฿0</span></h3>
+                <button class="submit-btn" onclick="proceedToCheckout()">ชำระเงิน</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-content large-modal">
+            <span class="close-modal" onclick="closeModal('paymentModal')">&times;</span>
+            <h2>ชำระเงิน</h2>
+            <div class="checkout-grid">
+                <div class="checkout-form">
+                    <h3>ที่อยู่จัดส่ง</h3>
+                    <form id="paymentForm" onsubmit="handlePayment(event)">
+                        <input type="text" placeholder="ชื่อ-นามสกุล" required>
+                        <input type="text" placeholder="ที่อยู่จัดส่ง" required>
+                        <input type="tel" placeholder="เบอร์โทรศัพท์" required>
+                        
+                        <h3 style="margin-top:20px;">วิธีการชำระเงิน</h3>
+                        <div class="payment-options">
+                            <label><input type="radio" name="payment" value="cod" checked> เก็บเงินปลายทาง</label>
+                            <label><input type="radio" name="payment" value="transfer"> โอนเงินผ่านธนาคาร</label>
+                        </div>
+                        
+                        <div id="transferInfo" style="display:none; margin-top:10px; padding:10px; background:#f0f0f0; border-radius:5px;">
+                            <p>ธนาคารกสิกรไทย: 123-4-56789-0</p>
+                            <p>ชื่อบัญชี: บจก. ฟุตซอลโปร</p>
+                            <small>กรุณาแนบสลิปในแชทหลังจากสั่งซื้อ</small>
+                        </div>
+
+                        <button type="submit" class="submit-btn" style="margin-top: 20px;">ยืนยันคำสั่งซื้อ</button>
+                    </form>
+                </div>
+                <div class="checkout-summary">
+                    <h3>สรุปรายการ</h3>
+                    <div id="checkoutItemsList"></div>
+                    <hr>
+                    <div class="total-price">ยอดชำระ: <span id="checkoutTotalDisplay">฿0</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
